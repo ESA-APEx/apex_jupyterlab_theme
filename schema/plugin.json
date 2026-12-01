@@ -1,0 +1,21 @@
+{
+  "title": "APEx Theme",
+  "description": "Settings for the APEx JupyterLab theme.",
+  "jupyter.lab.setting-icon-label": "APEx Theme",
+  "properties": {
+    "brandingCssUrl": {
+      "type": "string",
+      "title": "Branding CSS URL",
+      "description": "URL of a stylesheet defining the --apex-* branding variables (e.g. https://github.com/ESA-APEx/apex_project_branding/blob/main/demo.css). Leave empty to use the branding configured for this deployment.",
+      "default": ""
+    },
+    "autoApplied": {
+      "type": "boolean",
+      "title": "APEx theme applied",
+      "description": "Internal flag: set once the APEx theme was selected automatically on first start, so a later theme choice by the user is respected.",
+      "default": false
+    }
+  },
+  "additionalProperties": false,
+  "type": "object"
+}

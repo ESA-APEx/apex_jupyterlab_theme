@@ -1,0 +1,10 @@
+/*-----------------------------------------------------------------------------
+| APEx JupyterLab theme
+|
+| Built on top of the JupyterLab Light theme so every --jp-* variable has a
+| sensible value, then re-coloured from the --apex-* branding variables.
+|----------------------------------------------------------------------------*/
+
+@import url('~@jupyterlab/theme-light-extension/style/theme.css');
+@import url('./variables.css');
+@import url('./base.css');

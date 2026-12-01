@@ -1,0 +1,418 @@
+/*-----------------------------------------------------------------------------
+| APEx component styling. Loaded only while the APEx theme is active.
+|----------------------------------------------------------------------------*/
+
+/* -------------------------------------------------------------------------
+ * Top bar: logo + main menu on the primary colour
+ * ---------------------------------------------------------------------- */
+
+#jp-top-panel {
+  background: var(--apex-t-primary);
+  color: var(--apex-t-on-primary);
+  border-bottom: 0;
+  box-shadow: var(--apex-t-shadow-sm);
+}
+
+#jp-MainLogo {
+  background-image: var(--apex-logo-url, url('./images/apex_logo.png'));
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  margin: 4px 6px 4px 10px;
+  min-width: 34px;
+}
+
+#jp-MainLogo > svg {
+  visibility: hidden;
+}
+
+#jp-menu-panel,
+#jp-menu-panel .lm-MenuBar,
+#jp-MainMenu {
+  background: transparent;
+  color: var(--apex-t-on-primary);
+}
+
+#jp-top-panel .lm-MenuBar-item {
+  color: var(--apex-t-on-primary);
+  border-bottom: 2px solid transparent;
+  border-top: 2px solid transparent;
+  padding: 0 10px;
+  transition: border-color 120ms ease-in-out;
+}
+
+#jp-top-panel .lm-MenuBar-item:hover,
+#jp-top-panel .lm-MenuBar.lm-mod-active .lm-MenuBar-item.lm-mod-active,
+#jp-top-panel .lm-MenuBar-item.lm-mod-active {
+  background: transparent;
+  color: var(--apex-t-on-primary);
+  border-bottom-color: var(--apex-t-secondary);
+}
+
+#jp-top-panel .jp-Toolbar,
+#jp-top-panel jp-toolbar {
+  background: transparent;
+}
+
+#jp-top-panel .jp-ToolbarButtonComponent,
+#jp-top-panel jp-button {
+  color: var(--apex-t-on-primary);
+}
+
+#jp-top-panel .jp-icon3[fill],
+#jp-top-panel .jp-icon-selectable[fill] {
+  fill: var(--apex-t-on-primary);
+}
+
+#jp-top-panel .jp-ToolbarButtonComponent:hover,
+#jp-top-panel jp-button:hover {
+  background: color-mix(in srgb, var(--apex-t-on-primary) 14%, transparent);
+}
+
+/* JupyterHub user menu */
+#jp-UserMenu,
+#jp-UserMenu .lm-MenuBar-item {
+  background: transparent;
+  color: var(--apex-t-on-primary);
+}
+
+#jp-UserMenu .lm-MenuBar-itemIcon span {
+  color: var(--apex-t-on-primary) !important;
+}
+
+/* -------------------------------------------------------------------------
+ * Menus & context menus
+ * ---------------------------------------------------------------------- */
+
+.lm-Menu {
+  border: 1px solid var(--apex-t-border-soft);
+  border-radius: var(--apex-t-radius-sm);
+  box-shadow: var(--apex-t-shadow-md);
+  padding: 4px;
+}
+
+.lm-Menu-item {
+  border-radius: calc(var(--apex-t-radius-sm) - 2px);
+}
+
+.lm-Menu-item.lm-mod-active {
+  background: var(--apex-t-secondary-tint);
+  color: var(--apex-t-fg);
+}
+
+.lm-Menu-separator > div {
+  border-color: var(--apex-t-border-soft);
+}
+
+/* -------------------------------------------------------------------------
+ * Side bars and the main area tabs
+ * ---------------------------------------------------------------------- */
+
+.jp-SideBar.lm-TabBar,
+.jp-SideBar .lm-TabBar-content {
+  background: var(--apex-t-chrome);
+}
+
+.jp-SideBar.lm-TabBar {
+  border-color: var(--apex-t-border-soft);
+}
+
+.jp-SideBar .lm-TabBar-tab {
+  border-radius: var(--apex-t-radius-sm);
+  margin: 2px 4px;
+  background: transparent;
+}
+
+.jp-SideBar .lm-TabBar-tab:hover:not(.lm-mod-current) {
+  background: color-mix(in srgb, var(--apex-t-secondary) 10%, transparent);
+}
+
+.jp-SideBar .lm-TabBar-tab.lm-mod-current {
+  background: var(--apex-t-secondary-tint);
+}
+
+.jp-SideBar.jp-mod-left .lm-TabBar-tab.lm-mod-current::before,
+.jp-SideBar.jp-mod-right .lm-TabBar-tab.lm-mod-current::before {
+  background: var(--apex-t-secondary);
+}
+
+.jp-SideBar .lm-TabBar-tab.lm-mod-current .jp-icon3[fill] {
+  fill: var(--apex-t-tertiary);
+}
+
+#jp-left-stack,
+#jp-right-stack {
+  background: var(--jp-layout-color1);
+}
+
+.jp-SidePanel-header,
+.jp-FileBrowser-toolbar.jp-Toolbar {
+  background: var(--jp-layout-color1);
+}
+
+.jp-SidePanel-header > h2,
+.jp-FileBrowser .jp-SidePanel-header {
+  color: var(--apex-t-fg);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Main dock panel tabs */
+#jp-main-dock-panel {
+  background: var(--apex-t-chrome);
+}
+
+#jp-main-dock-panel .lm-DockPanel-tabBar {
+  background: var(--apex-t-chrome);
+  border-bottom-color: var(--apex-t-border-soft);
+}
+
+#jp-main-dock-panel .lm-DockPanel-tabBar .lm-TabBar-tab {
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: var(--apex-t-radius-sm) var(--apex-t-radius-sm) 0 0;
+  color: var(--jp-ui-font-color2);
+  margin-right: 2px;
+}
+
+#jp-main-dock-panel .lm-DockPanel-tabBar .lm-TabBar-tab:hover:not(.lm-mod-current) {
+  background: color-mix(in srgb, var(--apex-t-fg) 5%, transparent);
+}
+
+#jp-main-dock-panel .lm-DockPanel-tabBar .lm-TabBar-tab.lm-mod-current {
+  background: var(--jp-layout-color1);
+  border-color: var(--apex-t-border-soft);
+  color: var(--apex-t-fg);
+  box-shadow: inset 0 2px 0 var(--apex-t-secondary);
+}
+
+#jp-main-dock-panel .lm-DockPanel-tabBar .lm-TabBar-tab.lm-mod-current::after {
+  display: none;
+}
+
+/* Status bar */
+#jp-main-statusbar {
+  background: var(--jp-layout-color1);
+  border-top: 1px solid var(--apex-t-border-soft);
+  box-shadow: none;
+  color: var(--jp-ui-font-color1);
+}
+
+#jp-main-statusbar .jp-StatusBar-Item:hover,
+#jp-main-statusbar .jp-mod-highlighted:hover {
+  background: var(--apex-t-secondary-tint);
+}
+
+/* -------------------------------------------------------------------------
+ * File browser and running sessions
+ * ---------------------------------------------------------------------- */
+
+.jp-DirListing-header {
+  background: var(--jp-layout-color1);
+  border-bottom-color: var(--apex-t-border-soft);
+  color: var(--jp-ui-font-color2);
+  font-weight: 600;
+}
+
+.jp-DirListing-item {
+  border-radius: var(--apex-t-radius-sm);
+  margin: 1px 4px;
+}
+
+.jp-DirListing-item:hover:not(.jp-mod-selected) {
+  background: color-mix(in srgb, var(--apex-t-secondary) 7%, transparent);
+}
+
+.jp-DirListing-item.jp-mod-selected {
+  background: var(--apex-t-secondary-tint-strong);
+  color: var(--apex-t-fg);
+}
+
+.jp-DirListing-item.jp-mod-selected .jp-icon-selectable[fill] {
+  fill: var(--apex-t-fg);
+}
+
+.jp-BreadCrumbs-item {
+  color: var(--apex-t-tertiary);
+}
+
+.jp-RunningSessions-item:hover {
+  background: var(--apex-t-secondary-tint);
+}
+
+/* -------------------------------------------------------------------------
+ * Launcher: card grid on the tinted background
+ * ---------------------------------------------------------------------- */
+
+.jp-Launcher {
+  background: var(--jp-layout-color0);
+}
+
+.jp-Launcher-sectionTitle {
+  color: var(--apex-t-fg);
+  font-weight: 600;
+}
+
+.jp-Launcher-sectionHeader {
+  border-bottom: 1px solid var(--apex-t-border-soft);
+  padding-bottom: 8px;
+}
+
+.jp-LauncherCard {
+  background: var(--apex-t-card);
+  border: 1px solid var(--apex-t-border-soft);
+  border-radius: var(--apex-t-radius);
+  box-shadow: var(--apex-t-shadow-sm);
+  transition:
+    box-shadow 150ms ease-in-out,
+    transform 150ms ease-in-out,
+    border-color 150ms ease-in-out;
+}
+
+.jp-LauncherCard:hover {
+  border-color: var(--apex-t-secondary);
+  box-shadow: var(--apex-t-shadow-md);
+  transform: translateY(-2px);
+}
+
+.jp-LauncherCard:focus-visible {
+  outline: 2px solid var(--apex-t-secondary);
+  outline-offset: 2px;
+}
+
+.jp-LauncherCard-label p {
+  color: var(--apex-t-fg);
+  height: unset;
+  line-height: unset;
+}
+
+/* -------------------------------------------------------------------------
+ * Toolbars & buttons
+ * ---------------------------------------------------------------------- */
+
+.jp-Toolbar {
+  border-bottom-color: var(--apex-t-border-soft);
+}
+
+.jp-ToolbarButtonComponent,
+jp-toolbar jp-button {
+  border-radius: var(--apex-t-radius-sm);
+}
+
+.jp-ToolbarButtonComponent:hover {
+  background: color-mix(in srgb, var(--apex-t-secondary) 10%, transparent);
+}
+
+.jp-Button,
+button.jp-mod-styled,
+.jp-mod-styled.jp-Button {
+  border-radius: var(--apex-t-radius-sm);
+}
+
+button.jp-mod-styled.jp-mod-accept,
+.jp-Dialog-button.jp-mod-accept {
+  background: var(--apex-t-primary);
+  border-color: var(--apex-t-primary);
+  color: var(--apex-t-on-primary);
+}
+
+button.jp-mod-styled.jp-mod-accept:hover,
+.jp-Dialog-button.jp-mod-accept:hover {
+  background: var(--apex-t-primary-hover);
+}
+
+button.jp-mod-styled.jp-mod-reject,
+.jp-Dialog-button.jp-mod-reject {
+  background: #fff;
+  border: 1px solid var(--apex-t-border);
+  color: var(--apex-t-fg);
+}
+
+button.jp-mod-styled.jp-mod-reject:hover,
+.jp-Dialog-button.jp-mod-reject:hover {
+  background: var(--apex-t-bg);
+}
+
+button.jp-mod-styled:disabled,
+.jp-Dialog-button:disabled {
+  background: var(--apex-t-disabled-bg);
+  border-color: var(--apex-t-disabled-bg);
+  color: var(--apex-t-disabled-fg);
+}
+
+input.jp-mod-styled,
+select.jp-mod-styled,
+textarea.jp-mod-styled,
+.jp-InputGroup input,
+.jp-FileBrowser-filterBox input {
+  border-radius: var(--apex-t-radius-sm);
+}
+
+/* -------------------------------------------------------------------------
+ * Dialogs
+ * ---------------------------------------------------------------------- */
+
+.jp-Dialog-content {
+  border: 1px solid var(--apex-t-border-soft);
+  border-radius: var(--apex-t-radius);
+  box-shadow: var(--apex-t-shadow-md);
+}
+
+.jp-Dialog-header {
+  color: var(--apex-t-fg);
+  font-weight: 600;
+}
+
+/* -------------------------------------------------------------------------
+ * Notebook
+ * ---------------------------------------------------------------------- */
+
+.jp-Notebook.jp-mod-commandMode .jp-Cell.jp-mod-active .jp-Collapser,
+.jp-Notebook.jp-mod-editMode .jp-Cell.jp-mod-active .jp-Collapser {
+  border-radius: 2px;
+}
+
+.jp-Notebook .jp-Cell.jp-mod-active .jp-Collapser {
+  background: var(--apex-t-secondary);
+}
+
+.jp-Notebook .jp-InputArea-editor,
+.jp-Notebook .jp-Cell-inputWrapper .jp-InputArea-editor {
+  border-radius: var(--apex-t-radius-sm);
+}
+
+.jp-Notebook.jp-mod-editMode .jp-Cell.jp-mod-active .jp-InputArea-editor {
+  border-color: var(--apex-t-secondary);
+  box-shadow: 0 0 0 2px
+    color-mix(in srgb, var(--apex-t-secondary) 18%, transparent);
+}
+
+.jp-RenderedHTMLCommon h1,
+.jp-RenderedHTMLCommon h2,
+.jp-RenderedHTMLCommon h3 {
+  color: var(--apex-t-fg);
+}
+
+.jp-RenderedHTMLCommon table {
+  border-radius: var(--apex-t-radius-sm);
+}
+
+.jp-RenderedHTMLCommon blockquote {
+  border-left-color: var(--apex-t-secondary);
+  background: var(--apex-t-secondary-tint);
+  border-radius: 0 var(--apex-t-radius-sm) var(--apex-t-radius-sm) 0;
+}
+
+/* -------------------------------------------------------------------------
+ * Scrollbars (Firefox + Chromium 121+)
+ * ---------------------------------------------------------------------- */
+
+body {
+  scrollbar-color: color-mix(in srgb, var(--apex-t-fg) 28%, transparent)
+    transparent;
+}
+
+body * {
+  scrollbar-width: thin;
+}

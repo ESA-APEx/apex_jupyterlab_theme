@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "composite": false,
+    "incremental": false,
+    "types": ["jest"]
+  },
+  "include": ["src/**/*"],
+  "exclude": []
+}

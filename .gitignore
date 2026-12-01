@@ -1,0 +1,16 @@
+*.bundle.*
+lib/
+node_modules/
+*.log
+.eslintcache
+.stylelintcache
+*.egg-info/
+.ipynb_checkpoints
+*.tsbuildinfo
+apex_jupyterlab_theme/labextension
+apex_jupyterlab_theme/_version.py
+dist/
+build/
+__pycache__/
+.yarn/
+.DS_Store

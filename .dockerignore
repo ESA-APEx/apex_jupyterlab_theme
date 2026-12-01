@@ -1,0 +1,9 @@
+node_modules
+lib
+.yarn
+dist
+apex_jupyterlab_theme/labextension
+apex_jupyterlab_theme/_version.py
+*.tsbuildinfo
+.git
+**/.ipynb_checkpoints

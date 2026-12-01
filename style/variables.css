@@ -1,0 +1,188 @@
+/*-----------------------------------------------------------------------------
+| APEx theme variables
+|
+| The `--apex-*` custom properties are the branding contract shared with
+| https://github.com/ESA-APEx/apex_project_branding. This theme only *reads*
+| them (always with a fallback) and never defines them, so the branding
+| stylesheet loaded at runtime wins regardless of stylesheet order.
+|
+| Supported branding variables:
+|   --apex-background-color / --apex-foreground-color
+|   --apex-primary-background-color / --apex-primary-foreground-color
+|   --apex-secondary-background-color / --apex-secondary-foreground-color
+|   --apex-tertiary-background-color / --apex-tertiary-foreground-color
+|   --apex-accent-background-color / --apex-accent-foreground-color
+|   --apex-disabled-background-color / --apex-disabled-foreground-color
+|   --apex-border-color, --apex-card-background-color
+|   --apex-primary-hover-color, --apex-secondary-hover-color
+| Optional, theme specific:
+|   --apex-logo-url      e.g. url('https://…/logo.svg')
+|   --apex-font-family   UI font stack
+|   --apex-border-radius corner radius of cards, dialogs and buttons
+|----------------------------------------------------------------------------*/
+
+:root {
+  /* Resolved palette ("t" = theme). Fallbacks equal the APEx default.css. */
+  --apex-t-bg: var(--apex-background-color, #f3f7f8);
+  --apex-t-fg: var(--apex-foreground-color, #003247);
+  --apex-t-primary: var(--apex-primary-background-color, #003247);
+  --apex-t-on-primary: var(--apex-primary-foreground-color, #fff);
+  --apex-t-primary-hover: var(
+    --apex-primary-hover-color,
+    color-mix(in srgb, var(--apex-t-primary) 90%, #000)
+  );
+  --apex-t-secondary: var(--apex-secondary-background-color, #00ae9d);
+  --apex-t-on-secondary: var(--apex-secondary-foreground-color, #fff);
+  --apex-t-secondary-hover: var(
+    --apex-secondary-hover-color,
+    color-mix(in srgb, var(--apex-t-secondary) 90%, #000)
+  );
+  --apex-t-tertiary: var(--apex-tertiary-background-color, #008e7a);
+  --apex-t-accent: var(--apex-accent-background-color, #fbab18);
+  --apex-t-disabled-bg: var(--apex-disabled-background-color, #d3d3d3);
+  --apex-t-disabled-fg: var(--apex-disabled-foreground-color, #a9a9a9);
+  --apex-t-border: var(--apex-border-color, #d3d3d3);
+  --apex-t-card: var(--apex-card-background-color, #fff);
+  --apex-t-radius: var(--apex-border-radius, 8px);
+  --apex-t-radius-sm: calc(var(--apex-t-radius) * 0.75);
+
+  /* Derived tints. "chrome" frames the white work area (side bars, tab bars)
+     and stays visible even when the branding background is pure white. */
+  --apex-t-chrome: color-mix(in srgb, var(--apex-t-primary) 7%, var(--apex-t-bg));
+  --apex-t-border-soft: color-mix(in srgb, var(--apex-t-border) 60%, #fff);
+  --apex-t-secondary-tint: color-mix(in srgb, var(--apex-t-secondary) 14%, #fff);
+  --apex-t-secondary-tint-strong: color-mix(
+    in srgb,
+    var(--apex-t-secondary) 26%,
+    #fff
+  );
+  --apex-t-primary-tint: color-mix(in srgb, var(--apex-t-primary) 8%, #fff);
+  --apex-t-shadow-color: color-mix(in srgb, var(--apex-t-fg) 14%, transparent);
+  --apex-t-shadow-sm: 0 1px 2px var(--apex-t-shadow-color);
+  --apex-t-shadow-md:
+    0 2px 4px var(--apex-t-shadow-color), 0 8px 24px var(--apex-t-shadow-color);
+
+  /* Taller top bar, as on the APEx JupyterLite */
+  --jp-private-menubar-height: 40px;
+
+  /* Typography */
+  --jp-ui-font-family: var(
+    --apex-font-family,
+    'Inter',
+    system-ui,
+    -apple-system,
+    blinkmacsystemfont,
+    'Segoe UI',
+    helvetica,
+    arial,
+    sans-serif
+  );
+  --jp-content-font-family: var(--jp-ui-font-family);
+  --jp-content-heading-font-weight: 600;
+
+  --jp-ui-font-color0: var(--apex-t-fg);
+  --jp-ui-font-color1: color-mix(in srgb, var(--apex-t-fg) 92%, transparent);
+  --jp-ui-font-color2: color-mix(in srgb, var(--apex-t-fg) 62%, transparent);
+  --jp-ui-font-color3: color-mix(in srgb, var(--apex-t-fg) 42%, transparent);
+  --jp-content-font-color0: color-mix(in srgb, var(--apex-t-fg) 55%, #000);
+  --jp-content-font-color1: color-mix(in srgb, var(--apex-t-fg) 45%, #1a202c);
+  --jp-content-font-color2: color-mix(in srgb, var(--apex-t-fg) 60%, transparent);
+  --jp-content-font-color3: color-mix(in srgb, var(--apex-t-fg) 40%, transparent);
+  --jp-content-link-color: var(--apex-t-tertiary);
+  --jp-content-link-visited-color: color-mix(
+    in srgb,
+    var(--apex-t-tertiary) 70%,
+    #000
+  );
+
+  /* Layout: white content on a softly tinted chrome */
+  --jp-layout-color0: #fff;
+  --jp-layout-color1: #fff;
+  --jp-layout-color2: var(--apex-t-chrome);
+  --jp-layout-color3: var(--apex-t-border);
+  --jp-layout-color4: color-mix(in srgb, var(--apex-t-fg) 55%, #fff);
+
+  --jp-inverse-layout-color0: var(--apex-t-primary);
+  --jp-inverse-layout-color1: var(--apex-t-primary);
+  --jp-inverse-layout-color2: color-mix(in srgb, var(--apex-t-primary) 85%, #fff);
+  --jp-inverse-layout-color3: color-mix(in srgb, var(--apex-t-primary) 70%, #fff);
+  --jp-inverse-layout-color4: color-mix(in srgb, var(--apex-t-primary) 55%, #fff);
+
+  /* Borders */
+  --jp-border-color0: var(--apex-t-border);
+  --jp-border-color1: var(--apex-t-border);
+  --jp-border-color2: var(--apex-t-border-soft);
+  --jp-border-color3: color-mix(in srgb, var(--apex-t-border) 35%, #fff);
+  --jp-border-radius: 4px;
+
+  /* Brand (selection, focus, active cell) follows the secondary colour */
+  --jp-brand-color0: var(--apex-t-secondary-hover);
+  --jp-brand-color1: var(--apex-t-secondary);
+  --jp-brand-color2: color-mix(in srgb, var(--apex-t-secondary) 55%, #fff);
+  --jp-brand-color3: var(--apex-t-secondary-tint-strong);
+  --jp-brand-color4: var(--apex-t-secondary-tint);
+
+  --jp-accent-color0: color-mix(in srgb, var(--apex-t-tertiary) 80%, #000);
+  --jp-accent-color1: var(--apex-t-tertiary);
+  --jp-accent-color2: color-mix(in srgb, var(--apex-t-tertiary) 50%, #fff);
+  --jp-accent-color3: color-mix(in srgb, var(--apex-t-tertiary) 20%, #fff);
+
+  --jp-warn-color0: color-mix(in srgb, var(--apex-t-accent) 60%, #7a3e00);
+  --jp-warn-color1: color-mix(in srgb, var(--apex-t-accent) 80%, #7a3e00);
+  --jp-warn-color2: color-mix(in srgb, var(--apex-t-accent) 60%, #fff);
+  --jp-warn-color3: color-mix(in srgb, var(--apex-t-accent) 22%, #fff);
+
+  /* Primary action buttons */
+  --jp-accept-color-normal: var(--apex-t-primary);
+  --jp-accept-color-hover: var(--apex-t-primary-hover);
+  --jp-accept-color-active: color-mix(in srgb, var(--apex-t-primary) 75%, #000);
+
+  --jp-focus-outline-color: var(--apex-t-secondary);
+  --jp-switch-true-position-color: var(--apex-t-secondary);
+  --jp-shortcuts-button-background: var(--apex-t-secondary-tint);
+  --jp-shortcuts-button-hover-background: var(--apex-t-secondary-tint-strong);
+
+  /* Inputs */
+  --jp-input-background: #fff;
+  --jp-input-border-color: var(--apex-t-border);
+  --jp-input-active-border-color: var(--apex-t-secondary);
+  --jp-input-active-box-shadow-color: color-mix(
+    in srgb,
+    var(--apex-t-secondary) 30%,
+    transparent
+  );
+  --jp-input-box-shadow: inset 0 0 0 1px var(--apex-t-secondary);
+
+  /* Toolbars */
+  --jp-toolbar-border-color: var(--apex-t-border-soft);
+  --jp-toolbar-box-shadow: none;
+  --jp-toolbar-active-background: var(--apex-t-secondary-tint);
+
+  /* Notebook & cells */
+  --jp-cell-collapser-width: 4px;
+  --jp-cell-editor-background: color-mix(in srgb, var(--apex-t-bg) 70%, #fff);
+  --jp-cell-editor-border-color: var(--apex-t-border-soft);
+  --jp-cell-editor-box-shadow: inset 0 0 0 1px var(--apex-t-secondary);
+  --jp-cell-editor-active-border-color: var(--apex-t-secondary);
+  --jp-cell-inprompt-font-color: var(--apex-t-tertiary);
+  --jp-cell-outprompt-font-color: color-mix(
+    in srgb,
+    var(--apex-t-accent) 70%,
+    #7a3e00
+  );
+  --jp-notebook-multiselected-color: var(--apex-t-secondary-tint);
+  --jp-rendermime-table-row-background: color-mix(
+    in srgb,
+    var(--apex-t-bg) 80%,
+    #fff
+  );
+  --jp-rendermime-table-row-hover-background: var(--apex-t-secondary-tint);
+
+  /* Icons */
+  --jp-jupyter-icon-color: var(--apex-t-accent);
+  --jp-notebook-icon-color: var(--apex-t-accent);
+  --jp-console-icon-background-color: var(--apex-t-tertiary);
+  --jp-terminal-icon-background-color: var(--apex-t-primary);
+
+  --jp-dialog-background: color-mix(in srgb, var(--apex-t-primary) 35%, transparent);
+}

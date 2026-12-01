@@ -1,0 +1,44 @@
+# Local test environment for the APEx JupyterLab theme.
+#
+#   docker compose up --build              -> http://127.0.0.1:8888 (built wheel)
+#   docker compose --profile dev up dev    -> http://127.0.0.1:8889 (live reload)
+#
+# APEX_BRANDING_CSS_URL selects the branding, e.g.
+#   APEX_BRANDING_CSS_URL=https://raw.githubusercontent.com/ESA-APEx/apex_project_branding/refs/heads/main/default.css docker compose up
+# or, through make:  make up BRANDING=<url>
+
+x-branding: &branding
+  APEX_BRANDING_CSS_URL: ${APEX_BRANDING_CSS_URL:-https://raw.githubusercontent.com/ESA-APEx/apex_project_branding/refs/heads/main/demo.css}
+
+services:
+  lab:
+    build:
+      context: .
+      target: runtime
+      args:
+        BASE_IMAGE: ${BASE_IMAGE:-python:3.12-slim}
+    image: apex-jupyterlab-theme:${IMAGE_TAG:-local}
+    platform: ${PLATFORM:-}
+    environment:
+      <<: *branding
+    ports:
+      - "127.0.0.1:8888:8888"
+
+  dev:
+    profiles: ["dev"]
+    build:
+      context: .
+      target: builder
+    image: apex-jupyterlab-theme:builder
+    entrypoint: ["sh", "/src/docker/start-dev.sh"]
+    environment:
+      <<: *branding
+      JUPYTER_CONFIG_PATH: /opt/apex/etc/jupyter
+    volumes:
+      - .:/src
+      - dev-node-modules:/src/node_modules
+    ports:
+      - "127.0.0.1:8889:8888"
+
+volumes:
+  dev-node-modules:
