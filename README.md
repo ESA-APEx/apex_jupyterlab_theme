@@ -123,8 +123,25 @@ A change takes effect the next time a user starts their server.
 
 ## Releasing
 
-1. Bump `version` in `package.json`.
-2. Tag `v<version>` and push it. The *Build* workflow tests the code, builds the
-   wheel and attaches it to a GitHub release.
-3. Point `jupyterlab_theme_package` in Terraform-Projects (`hub/variables.tf`)
-   at the new wheel URL.
+Versions are derived from [conventional commits](https://www.conventionalcommits.org).
+Pull requests are squash-merged, and the *PR title* workflow checks that their
+titles are conventional commits (`feat: …`, `fix(branding): …`, `feat!: …`).
+
+To release, run **Actions → Release → Run workflow** on `main`:
+
+1. The next version is computed from the commits since the last release
+   (`.github/scripts/next_release.py`): breaking change → major (minor while
+   on 0.x), `feat` → minor, `fix`/`perf` → patch. Only `docs`, `chore`, etc.
+   means nothing to release, unless you pick an explicit *bump*. The first
+   release is `0.1.0`.
+2. The *Build* workflow tests and builds the wheel and sdist with that version.
+3. A commit `chore(release): vX.Y.Z` that only sets the version in
+   `package.json` is tagged `vX.Y.Z` and the tag is pushed; `main` itself is
+   never written to, so `package.json` there stays at `0.0.0-dev`.
+4. A GitHub release with the wheel, sdist and generated notes is published.
+
+Tick *dry-run* to only see the computed version and notes in the run summary.
+
+Then point `jupyterlab_theme_package` in Terraform-Projects (`hub/variables.tf`,
+or per project in `projects.tf`) at the new wheel:
+`https://github.com/ESA-APEx/apex_jupyterlab_theme/releases/download/vX.Y.Z/apex_jupyterlab_theme-X.Y.Z-py3-none-any.whl`

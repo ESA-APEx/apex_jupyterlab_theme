@@ -1,0 +1,110 @@
+name: Release
+
+# Run manually (Actions → Release → Run workflow) on main. The next version is
+# computed from the conventional commits since the last release
+# (.github/scripts/next_release.py), the code is built with that version by the
+# Build workflow, and the release is published:
+#
+#   - a commit "chore(release): vX.Y.Z" that only bumps package.json is created
+#     on top of the released main commit and tagged vX.Y.Z; only the tag is
+#     pushed, main is never written to (package.json there stays 0.0.0-dev),
+#   - a GitHub release vX.Y.Z with the wheel and sdist attached. The wheel URL
+#     is what the Terraform-Projects hub module installs
+#     (`jupyterlab_theme_package`).
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump (auto = from conventional commits)
+        type: choice
+        options: [auto, patch, minor, major]
+        default: auto
+      dry-run:
+        description: Only compute the version and notes, publish nothing
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.next.outputs.version }}
+    steps:
+      - name: Only release from main
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Releases are made from main, not ${GITHUB_REF_NAME}."
+          exit 1
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # all commits and tags
+
+      - name: Compute next version
+        id: next
+        env:
+          BUMP: ${{ inputs.bump }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          version="$(python3 .github/scripts/next_release.py --bump "$BUMP" --notes notes.md --repo-url "$REPO_URL")"
+          if git rev-parse -q --verify "refs/tags/v${version}" >/dev/null; then
+            echo "::error::Tag v${version} already exists."
+            exit 1
+          fi
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          {
+            echo "## v${version}"
+            echo
+            cat notes.md
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-notes
+          path: notes.md
+
+  build:
+    needs: prepare
+    uses: ./.github/workflows/build.yml
+    with:
+      version: ${{ needs.prepare.outputs.version }}
+
+  publish:
+    needs: [prepare, build]
+    if: ${{ !inputs.dry-run }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Tag the release commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898783+github-actions[bot]@users.noreply.github.com"
+          npm pkg set "version=${VERSION}"
+          git commit -am "chore(release): v${VERSION}"
+          git tag -a "v${VERSION}" -m "v${VERSION}"
+          git push origin "refs/tags/v${VERSION}"
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${VERSION}" artifacts/dist/* \
+            --verify-tag \
+            --title "v${VERSION}" \
+            --notes-file artifacts/release-notes/notes.md
