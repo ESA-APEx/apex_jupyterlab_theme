@@ -34,11 +34,19 @@ else
   if "${PYTHON}" -m pip install --quiet --no-deps --no-cache-dir \
       --disable-pip-version-check --prefix "${TMP_PREFIX}" "${PACKAGE}" \
     && [ -f "${TMP_PREFIX}/share/jupyter/labextensions/${EXT_NAME}/package.json" ]; then
-    mkdir -p "$(dirname "${EXT_DIR}")"
-    rm -rf "${EXT_DIR}"
-    cp -R "${TMP_PREFIX}/share/jupyter/labextensions/${EXT_NAME}" "${EXT_DIR}"
-    chmod -R a+rX "${EXT_DIR}"
-    echo "[apex-theme] Installed ${PACKAGE} into ${EXT_DIR}"
+    # Copy next to the old install and swap only when complete, so a
+    # failure (e.g. a read-only or full volume) keeps the previous version.
+    STAGE="${EXT_DIR}.new"
+    rm -rf "${STAGE}"
+    if mkdir -p "$(dirname "${EXT_DIR}")" \
+      && cp -R "${TMP_PREFIX}/share/jupyter/labextensions/${EXT_NAME}" "${STAGE}" \
+      && chmod -R a+rX "${STAGE}" \
+      && rm -rf "${EXT_DIR}" && mv "${STAGE}" "${EXT_DIR}"; then
+      echo "[apex-theme] Installed ${PACKAGE} into ${EXT_DIR}"
+    else
+      rm -rf "${STAGE}"
+      echo "[apex-theme] WARNING: could not write ${EXT_DIR}; keeping the previous version (if any)." >&2
+    fi
   else
     echo "[apex-theme] WARNING: could not install ${PACKAGE};" \
       "keeping the previously installed version (if any)." >&2
